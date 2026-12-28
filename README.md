@@ -2,6 +2,10 @@
 
 ![Metrics](github-metrics.svg)
 
+### 💻 开发语言 | Languages
+
+![Languages](github-metrics-languages.svg)
+
 ### 🐍 动态贡献图 | Contribution Snake
 
 <img src="https://github.com/XiaoYu2733/XiaoYu2733/blob/output/github-contribution-grid-snake.svg?raw=true#gh-light-mode-only" alt="snake light">
