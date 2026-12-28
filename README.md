@@ -4,7 +4,7 @@
 
 ### 💻 开发语言 | Languages
 
-![Languages](https://github-readme-stats.vercel.app/api/top-langs?username=XiaoYu2733&layout=compact&langs_count=8&theme=transparent)
+![Languages](github-metrics-languages.svg)
 
 ### 🐍 动态贡献图 | Contribution Snake
 
