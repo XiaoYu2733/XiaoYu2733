@@ -2,6 +2,10 @@
 
 ![GitHub Stats](https://github-readme-stats-one-bice.vercel.app/api?username=XiaoYu2733&count_private=true&show_icons=true&role=OWNER,ORGANIZATION_MEMBER,COLLABORATOR)
 
+### 📊 统计数据 | Metrics
+
+![Metrics](github-metrics.svg?v=3)
+
 ### 💻 开发语言 | Languages
 
 ![Languages](github-metrics-languages.svg?v=3)
