@@ -36,27 +36,51 @@ async function requestWithFallback(path) {
   }
 }
 
+async function contributedTo(repo) {
+  try {
+    const commits = await request(
+      `/repos/${repo.full_name}/commits?author=${encodeURIComponent(owner)}`
+        + `&sha=${encodeURIComponent(repo.default_branch || "HEAD")}&per_page=1`,
+      true,
+    );
+    return Array.isArray(commits) && commits.length > 0;
+  } catch (error) {
+    return false;
+  }
+}
+
 async function fetchRepos() {
   let repos = [];
   if (token) {
     try {
+      const accessible = [];
       for (let page = 1; page <= 10; page++) {
         const batch = await request(
-          `/user/repos?per_page=100&page=${page}&visibility=all&affiliation=owner&sort=updated`,
+          `/user/repos?per_page=100&page=${page}&visibility=all`
+            + `&affiliation=owner,collaborator,organization_member&sort=updated`,
           true,
         );
         if (!Array.isArray(batch) || batch.length === 0) break;
-        repos.push(...batch);
+        accessible.push(...batch);
         if (batch.length < 100) break;
+      }
+      for (const repo of accessible) {
+        if (!repo || !repo.full_name) continue;
+        const repoOwner = (repo.owner && repo.owner.login) || "";
+        if (repoOwner.toLowerCase() === owner.toLowerCase()) {
+          repos.push(repo);
+        } else if (repo.private && await contributedTo(repo)) {
+          repos.push(repo);
+        }
       }
     } catch (error) {
       if (![401, 403, 404].includes(error.status)) throw error;
     }
   }
-  const hasOther = repos.some(
+  const hasOwn = repos.some(
     (repo) => repo && repo.name && repo.name.toLowerCase() !== owner.toLowerCase(),
   );
-  if (!hasOther) {
+  if (!hasOwn) {
     try {
       const publicRepos = [];
       for (let page = 1; page <= 10; page++) {

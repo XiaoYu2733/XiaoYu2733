@@ -30,6 +30,7 @@ jobs:
           filename: github-metrics.svg
           template: classic
           base: header, activity, community, repositories, metadata
+          repositories_affiliations: owner, collaborator, organization_member
           config_timezone: Asia/Shanghai
 
   languages:

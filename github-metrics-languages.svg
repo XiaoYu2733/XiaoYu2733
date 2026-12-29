@@ -8,49 +8,49 @@
   <text x="20" y="34" class="title">Most Used Languages</text>
     <g transform="translate(0, 56)">
       <text x="20" y="10" class="name">Kotlin</text>
-      <text x="420" y="10" text-anchor="end" class="percent">52.7%</text>
+      <text x="420" y="10" text-anchor="end" class="percent">59.9%</text>
       <rect x="20" y="16" width="400" height="6" rx="3" fill="#eaeef2"/>
-      <rect x="20" y="16" width="210.7" height="6" rx="3" fill="#A97BFF"/>
+      <rect x="20" y="16" width="239.6" height="6" rx="3" fill="#A97BFF"/>
     </g>
     <g transform="translate(0, 84)">
       <text x="20" y="10" class="name">Java</text>
-      <text x="420" y="10" text-anchor="end" class="percent">25.1%</text>
+      <text x="420" y="10" text-anchor="end" class="percent">23.3%</text>
       <rect x="20" y="16" width="400" height="6" rx="3" fill="#eaeef2"/>
-      <rect x="20" y="16" width="100.5" height="6" rx="3" fill="#b07219"/>
+      <rect x="20" y="16" width="93.3" height="6" rx="3" fill="#b07219"/>
     </g>
     <g transform="translate(0, 112)">
       <text x="20" y="10" class="name">C</text>
-      <text x="420" y="10" text-anchor="end" class="percent">11.9%</text>
+      <text x="420" y="10" text-anchor="end" class="percent">8.6%</text>
       <rect x="20" y="16" width="400" height="6" rx="3" fill="#eaeef2"/>
-      <rect x="20" y="16" width="47.6" height="6" rx="3" fill="#555555"/>
+      <rect x="20" y="16" width="34.5" height="6" rx="3" fill="#555555"/>
     </g>
     <g transform="translate(0, 140)">
       <text x="20" y="10" class="name">C++</text>
-      <text x="420" y="10" text-anchor="end" class="percent">5.1%</text>
+      <text x="420" y="10" text-anchor="end" class="percent">4.4%</text>
       <rect x="20" y="16" width="400" height="6" rx="3" fill="#eaeef2"/>
-      <rect x="20" y="16" width="20.5" height="6" rx="3" fill="#f34b7d"/>
+      <rect x="20" y="16" width="17.5" height="6" rx="3" fill="#f34b7d"/>
     </g>
     <g transform="translate(0, 168)">
       <text x="20" y="10" class="name">TypeScript</text>
-      <text x="420" y="10" text-anchor="end" class="percent">2.1%</text>
+      <text x="420" y="10" text-anchor="end" class="percent">1.5%</text>
       <rect x="20" y="16" width="400" height="6" rx="3" fill="#eaeef2"/>
-      <rect x="20" y="16" width="8.5" height="6" rx="3" fill="#3178c6"/>
+      <rect x="20" y="16" width="6.1" height="6" rx="3" fill="#3178c6"/>
     </g>
     <g transform="translate(0, 196)">
       <text x="20" y="10" class="name">Assembly</text>
-      <text x="420" y="10" text-anchor="end" class="percent">1.3%</text>
+      <text x="420" y="10" text-anchor="end" class="percent">1.0%</text>
       <rect x="20" y="16" width="400" height="6" rx="3" fill="#eaeef2"/>
-      <rect x="20" y="16" width="5.3" height="6" rx="3" fill="#6E4C13"/>
+      <rect x="20" y="16" width="4.0" height="6" rx="3" fill="#6E4C13"/>
     </g>
     <g transform="translate(0, 224)">
       <text x="20" y="10" class="name">JavaScript</text>
-      <text x="420" y="10" text-anchor="end" class="percent">1.0%</text>
+      <text x="420" y="10" text-anchor="end" class="percent">0.7%</text>
       <rect x="20" y="16" width="400" height="6" rx="3" fill="#eaeef2"/>
-      <rect x="20" y="16" width="4.1" height="6" rx="3" fill="#f1e05a"/>
+      <rect x="20" y="16" width="4.0" height="6" rx="3" fill="#f1e05a"/>
     </g>
     <g transform="translate(0, 252)">
       <text x="20" y="10" class="name">HTML</text>
-      <text x="420" y="10" text-anchor="end" class="percent">0.3%</text>
+      <text x="420" y="10" text-anchor="end" class="percent">0.2%</text>
       <rect x="20" y="16" width="400" height="6" rx="3" fill="#eaeef2"/>
       <rect x="20" y="16" width="4.0" height="6" rx="3" fill="#e34c26"/>
     </g>

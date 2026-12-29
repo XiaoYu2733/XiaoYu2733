@@ -1,10 +1,10 @@
 ### 📊 GitHub 统计数据 | GitHub Metrics
 
-![Metrics](github-metrics.svg?v=2)
+![Metrics](github-metrics.svg?v=3)
 
 ### 💻 开发语言 | Languages
 
-![Languages](github-metrics-languages.svg?v=2)
+![Languages](github-metrics-languages.svg?v=3)
 
 ### 🐍 动态贡献图 | Contribution Snake
 
