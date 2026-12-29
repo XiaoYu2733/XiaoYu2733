@@ -45,6 +45,7 @@ jobs:
         run: node .github/scripts/languages.mjs "${{ github.repository_owner }}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
 
       - name: 提交语言统计
         run: |

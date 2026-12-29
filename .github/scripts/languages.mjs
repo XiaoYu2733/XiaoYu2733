@@ -1,7 +1,7 @@
 import { writeFileSync } from "node:fs";
 
 const owner = process.argv[2] || process.env.GITHUB_REPOSITORY_OWNER;
-const token = process.env.GITHUB_TOKEN || "";
+const token = process.env.PROFILE_TOKEN || process.env.GITHUB_TOKEN || "";
 if (!owner) throw new Error("missing repository owner");
 
 async function request(path, useAuth) {
@@ -37,27 +37,43 @@ async function requestWithFallback(path) {
 }
 
 async function fetchRepos() {
-  const path = `/users/${encodeURIComponent(owner)}/repos?per_page=100&type=owner&sort=updated`;
-  let repos = null;
+  let repos = [];
   if (token) {
     try {
-      repos = await request(path, true);
+      for (let page = 1; page <= 10; page++) {
+        const batch = await request(
+          `/user/repos?per_page=100&page=${page}&visibility=all&affiliation=owner&sort=updated`,
+          true,
+        );
+        if (!Array.isArray(batch) || batch.length === 0) break;
+        repos.push(...batch);
+        if (batch.length < 100) break;
+      }
     } catch (error) {
       if (![401, 403, 404].includes(error.status)) throw error;
     }
   }
-  const hasOther = Array.isArray(repos) && repos.some(
+  const hasOther = repos.some(
     (repo) => repo && repo.name && repo.name.toLowerCase() !== owner.toLowerCase(),
   );
   if (!hasOther) {
     try {
-      const publicRepos = await request(path, false);
-      if (Array.isArray(publicRepos)) repos = publicRepos;
+      const publicRepos = [];
+      for (let page = 1; page <= 10; page++) {
+        const batch = await request(
+          `/users/${encodeURIComponent(owner)}/repos?per_page=100&page=${page}&type=owner&sort=updated`,
+          false,
+        );
+        if (!Array.isArray(batch) || batch.length === 0) break;
+        publicRepos.push(...batch);
+        if (batch.length < 100) break;
+      }
+      if (publicRepos.length > 0) repos = publicRepos;
     } catch (error) {
-      if (!Array.isArray(repos)) throw error;
+      if (repos.length === 0) throw error;
     }
   }
-  return Array.isArray(repos) ? repos : [];
+  return repos;
 }
 
 const COLORS = {
@@ -98,7 +114,7 @@ function escapeXml(value) {
 const repos = await fetchRepos();
 const totals = new Map();
 for (const repo of repos) {
-  if (!repo || repo.private || !repo.full_name) continue;
+  if (!repo || !repo.full_name) continue;
   if (repo.name.toLowerCase() === owner.toLowerCase()) continue;
   let languages;
   try {
