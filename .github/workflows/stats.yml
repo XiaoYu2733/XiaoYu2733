@@ -62,12 +62,19 @@ jobs:
       contents: write
     steps:
       - name: 生成贡献蛇动画
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
+        env:
+          INPUT_GITHUB_USER_NAME: ${{ github.repository_owner }}
+          INPUT_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_OUTPUTS: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: |
+          mkdir -p /tmp/snk-bundle
+          for f in index.js 578.index.js 642.index.js 680.index.js; do
+            curl -fsSL -o "/tmp/snk-bundle/$f" "https://raw.githubusercontent.com/Platane/snk/v3/svg-only/dist/$f"
+          done
+          node .github/scripts/snake.mjs /tmp/snk-bundle/index.js
 
       - name: 推送到 output 分支
         uses: crazy-max/ghaction-github-pages@v3.1.0
