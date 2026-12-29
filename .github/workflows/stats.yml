@@ -61,6 +61,9 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
       - name: 生成贡献蛇动画
         env:
           INPUT_GITHUB_USER_NAME: ${{ github.repository_owner }}
