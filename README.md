@@ -1,6 +1,6 @@
 ### 📊 统计信息 | Stats
 
-![GitHub Stats](https://github-readme-stats-one-bice.vercel.app/api?username=XiaoYu2733&count_private=true&show_icons=true&role=OWNER,ORGANIZATION_MEMBER,COLLABORATOR)
+![GitHub Stats](https://github-readme-stats-one-bice.vercel.app/api?username=XiaoYu2733&count_private=true&include_all_commits=true&show_icons=true&role=OWNER,ORGANIZATION_MEMBER,COLLABORATOR)
 
 ### 📊 统计数据 | Metrics
 
